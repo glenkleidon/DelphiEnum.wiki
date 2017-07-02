@@ -126,7 +126,7 @@ Begin
 	MyLabelledType1.Labels := TMyLabels;  //  <== Assigns the labels to the TYPE (not just the variable)
 	MyLabelledType1 := MyOptionC;
 	Writeln('The value of MyLabelledType1 is "'+MyLabelledType1+'"'); // returns "Option C"
-		// But also as assigning labels applies to the TYPE, not to the Variable, you can also do this:
+	// But also as assigning labels applies to the TYPE, not to the Variable, you can also do this:
 	MyLabelledType2 := 'Option B';  // assigning by the LABEL to a DIFFERENT instance.
 	MyLabelledType1 := 'MyOptionB'; // This ALSO still works 
 End;
@@ -169,15 +169,15 @@ lOption: TMyType;
 lOptionValue: String;
 i: integer;
 Begin
-lOptionValue := TWebRequest.QueryValue['MyOption']; // value is "Option b" received from HTTP Post
-for i := 0 to Pred(TMyLabels) do
-  if sameText(TMyLabels[i],lOptionValue) then 
-  Begin
+  lOptionValue := TWebRequest.QueryValue['MyOption']; // value is "Option b" received from HTTP Post
+  for i := 0 to Pred(TMyLabels) do
+    if sameText(TMyLabels[i],lOptionValue) then 
+    Begin  
 	lOption := TMyType(i);
 	Break;
-	 End;
-// now we can use lOption as MyOptionB
-...
+    End;
+  // now we can use lOption as MyOptionB
+  ...
 End;
 ```
 Using the _TLabelledEnum_ instead (assuming that you have assigned the label somewhere in the code - even in a different unit), this code becomes ...
