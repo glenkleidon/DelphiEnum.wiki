@@ -115,7 +115,7 @@ Begin
 ...
 End;
 ```
-Lastly, which is really where it this was really leading, you can ALSO **ADD labels** which are accessible anywhere in your code:
+Lastly, which is really where this was really leading, you can ALSO **ADD labels** which are accessible anywhere in your code:
 ```
 // Assuming the labels 
 Const TMyLabels  Array[TMyType] of string = ['Option A', 'Option B', 'Option C'];
@@ -169,7 +169,7 @@ lOption: TMyType;
 lOptionValue: String;
 i: integer;
 Begin
-  lOptionValue := TWebRequest.QueryValue['MyOption']; // value is "Option b" received from HTTP Post
+  lOptionValue := WebRequest.QueryValue['MyOption']; // value is "Option b" received from HTTP Post
   for i := 0 to Pred(TMyLabels) do
     if sameText(TMyLabels[i],lOptionValue) then 
     Begin  
@@ -185,7 +185,7 @@ Using the _TLabelledEnum_ instead (assuming that you have assigned the label som
 Var 
 lOption: TLabelledEnum<TMyType>;
 Begin
-  lOption := TWebRequest.QueryValue['MyOption'];   // value is "Option b";
+  lOption := WebRequest.QueryValue['MyOption'];   // value is "Option b";
   // now we can use lOption as MyOptionB
 ...
 End;
